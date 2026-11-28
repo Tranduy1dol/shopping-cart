@@ -33,10 +33,10 @@ impl ReviewService {
         if dto
             .comment
             .as_ref()
-            .is_some_and(|comment| comment.chars().count() > 255)
+            .is_some_and(|comment| comment.chars().count() > 255 || comment.contains('\0'))
         {
             return Err(Error::bad_request(
-                "Comment must contain at most 255 characters".into(),
+                "Comment must contain at most 255 characters and no NUL characters".into(),
             ));
         }
         self.product_repo.get_by_id(product_id).await?;
