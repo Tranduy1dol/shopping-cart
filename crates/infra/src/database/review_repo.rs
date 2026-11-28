@@ -52,6 +52,7 @@ impl ReviewRepository for SeaOrmReviewRepo {
         let average: Option<f64> = stats.try_get("", "average")?;
         let offset = (page - 1)
             .checked_mul(page_size)
+            .filter(|offset| *offset <= i64::MAX as u64)
             .ok_or_else(|| Error::bad_request("Pagination offset is too large".into()))?;
         let reviews = review::Entity::find()
             .filter(review::Column::ProductId.eq(product_id))
