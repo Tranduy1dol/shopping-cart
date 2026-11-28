@@ -61,10 +61,11 @@ impl Error {
     /// # Examples
     ///
     /// ```
-    /// let e = Error::NotFound("resource".to_string());
-    /// let (status, code) = e.get_codes();
-    /// assert_eq!(status, StatusCode::NOT_FOUND);
-    /// assert_eq!(code, 10004);
+    /// use app_core::error::Error;
+    /// use axum::{http::StatusCode, response::IntoResponse};
+    ///
+    /// let e = Error::not_found("resource".to_string());
+    /// assert_eq!(e.into_response().status(), StatusCode::NOT_FOUND);
     /// ```
     fn get_codes(&self) -> (StatusCode, u16) {
         match self {

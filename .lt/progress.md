@@ -1,0 +1,3 @@
+- 2026-11-28T14:56 T079 J038 (Codex): feat(reviews): add authenticated creation and paginated product reviews — Add review repository, DTOs, service, routes, application wiring, and seven HTTP integration tests. Fix existing doctests and remove the test client's OpenSSL dependency. · verify pass after 1 round(s)
+- 2026-11-28T15:06 T079 J040 (Codex): fix(reviews): reject offsets beyond PostgreSQL bigint range — Reject pagination offsets above i64::MAX with HTTP 400 and retain the HTTP regression test. · verify pass after 1 round(s)
+- 2026-11-28T15:18 T079 J042 (Codex): fix(reviews): reject NUL characters in comments — Reject review comments containing NUL with HTTP 400 and retain the regression test. · verify pass after 1 round(s)

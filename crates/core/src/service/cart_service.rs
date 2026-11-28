@@ -15,9 +15,11 @@ impl CartService {
     ///
     /// ```
     /// use std::sync::Arc;
+    /// use app_core::{ports::cart_repo::CartRepository, service::cart_service::CartService};
     /// // `repo` must implement `CartRepository`.
-    /// let repo = Arc::new(/* your CartRepository implementation */);
+    /// # fn example(repo: Arc<dyn CartRepository>) {
     /// let svc = CartService::new(repo);
+    /// # }
     /// ```
     pub fn new(cart_repo: Arc<dyn CartRepository>) -> Self {
         Self { cart_repo }
@@ -56,7 +58,7 @@ impl CartService {
     ///
     /// ```
     /// # use std::sync::Arc;
-    /// # async fn example(cart_service: &crate::service::CartService) {
+    /// # async fn example(cart_service: &app_core::service::cart_service::CartService) {
     /// let updated = cart_service.add_item(1, 42, 3).await.unwrap();
     /// assert!(updated.items.iter().any(|i| i.product_id == 42 && i.quantity >= 3));
     /// # }

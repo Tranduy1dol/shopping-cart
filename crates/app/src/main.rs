@@ -5,7 +5,7 @@ use app_core::{
     events::AppEvent,
     service::{
         auth_service::AuthService, cart_service::CartService, checkout_service::CheckoutService,
-        product_service::ProductService, user_service::UserService,
+        product_service::ProductService, review_service::ReviewService, user_service::UserService,
     },
     tracing::init_standard_tracing,
 };
@@ -13,7 +13,7 @@ use infra::{
     cache::RedisCartRepository,
     database::{
         checkout_repo::SeaOrmCheckoutRepo, create_connection_pool, product_repo::SeaOrmProductRepo,
-        user_repo::SeaOrmUserRepo,
+        review_repo::SeaOrmReviewRepo, user_repo::SeaOrmUserRepo,
     },
 };
 use tokio::sync::mpsc;
@@ -65,6 +65,10 @@ async fn main() -> anyhow::Result<()> {
     let auth_service = Arc::new(AuthService::new(config.jwt.secret));
 
     let product_repo_adapter = Arc::new(SeaOrmProductRepo::new(db_pool.clone()));
+    let review_service = Arc::new(ReviewService::new(
+        Arc::new(SeaOrmReviewRepo::new(db_pool.clone())),
+        product_repo_adapter.clone(),
+    ));
     let product_service = Arc::new(ProductService::new(product_repo_adapter));
 
     let cart_repo_adapter = Arc::new(RedisCartRepository::new(redis_pool));
@@ -80,6 +84,7 @@ async fn main() -> anyhow::Result<()> {
         auth_service,
         user_service,
         product_service,
+        review_service,
         cart_service,
         checkout_service,
     };

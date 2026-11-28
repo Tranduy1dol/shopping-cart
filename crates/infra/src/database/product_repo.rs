@@ -19,7 +19,7 @@ impl SeaOrmProductRepo {
     ///
     /// ```no_run
     /// use sea_orm::DatabaseConnection;
-    /// use crate::repos::SeaOrmProductRepo;
+    /// use infra::database::product_repo::SeaOrmProductRepo;
     ///
     /// // obtain a DatabaseConnection from your application setup
     /// let db: DatabaseConnection = /* ... */ unimplemented!();
@@ -44,6 +44,8 @@ impl ProductRepository for SeaOrmProductRepo {
     ///
     /// ```
     /// // assumes `repo: SeaOrmProductRepo` and `price: rust_decimal::Decimal` are available
+    /// # use infra::database::product_repo::SeaOrmProductRepo;
+    /// # use app_core::ports::product_repo::ProductRepository;
     /// # async fn example(repo: &SeaOrmProductRepo, price: rust_decimal::Decimal) {
     /// let product = repo.create_new("Soda".into(), None, price, None, 10).await.unwrap();
     /// assert_eq!(product.name, "Soda");
@@ -85,7 +87,8 @@ impl ProductRepository for SeaOrmProductRepo {
     /// # Examples
     ///
     /// ```
-    /// # use crate::repositories::seaorm::SeaOrmProductRepo;
+    /// # use infra::database::product_repo::SeaOrmProductRepo;
+    /// # use app_core::ports::product_repo::ProductRepository;
     /// # async fn example(repo: &SeaOrmProductRepo) {
     /// let product = repo.get_by_id(1).await.unwrap();
     /// assert_eq!(product.id, 1);
@@ -109,6 +112,9 @@ impl ProductRepository for SeaOrmProductRepo {
     /// # Examples
     ///
     /// ```
+    /// # use infra::database::product_repo::SeaOrmProductRepo;
+    /// # use app_core::ports::product_repo::ProductRepository;
+    /// # use app_core::error::Error;
     /// # async fn example(repo: &SeaOrmProductRepo) -> Result<(), Error> {
     /// let (products, total_pages) = repo.get_by_category_id(42, 1, 20).await?;
     /// assert!(total_pages >= 1);
@@ -142,7 +148,8 @@ impl ProductRepository for SeaOrmProductRepo {
     /// # Examples
     ///
     /// ```
-    /// # use your_crate::repos::SeaOrmProductRepo;
+    /// # use infra::database::product_repo::SeaOrmProductRepo;
+    /// # use app_core::ports::product_repo::ProductRepository;
     /// # async fn example(repo: &SeaOrmProductRepo) {
     /// let (products, total_pages) = repo.get_all(1, 20).await.unwrap();
     /// assert!(total_pages >= 1);
@@ -204,16 +211,14 @@ impl ProductRepository for SeaOrmProductRepo {
     /// # Examples
     ///
     /// ```
-    /// // Create a runtime and repository (pseudo-code — replace with your setup)
-    /// let rt = tokio::runtime::Runtime::new().unwrap();
-    /// let repo = /* SeaOrmProductRepo::new(db_conn) */;
-    ///
-    /// let updated = rt.block_on(async {
-    ///     repo.update_stock(42, 10).await.unwrap()
-    /// });
+    /// # use infra::database::product_repo::SeaOrmProductRepo;
+    /// # use app_core::ports::product_repo::ProductRepository;
+    /// # async fn example(repo: &SeaOrmProductRepo) {
+    /// let updated = repo.update_stock(42, 10).await.unwrap();
     ///
     /// assert_eq!(updated.id, 42);
     /// assert_eq!(updated.stock_quantity, 10);
+    /// # }
     /// ```
     async fn update_stock(&self, id: i64, new_quantity: i32) -> Result<product::Model, Error> {
         let active_model = product::ActiveModel {
@@ -294,7 +299,7 @@ impl ProductRepository for SeaOrmProductRepo {
     /// # Examples
     ///
     /// ```
-    /// # async fn example(repo: &impl crate::repositories::ProductRepository) {
+    /// # async fn example(repo: &impl app_core::ports::product_repo::ProductRepository) {
     /// let deleted = repo.delete_by_id(1).await.unwrap();
     /// assert_eq!(deleted.id, 1);
     /// # }

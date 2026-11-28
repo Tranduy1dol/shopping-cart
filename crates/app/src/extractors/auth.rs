@@ -37,6 +37,7 @@ where
     /// # Examples
     ///
     /// ```
+    /// use app_lib::extractors::auth::JwtAuth;
     /// use axum::response::IntoResponse;
     /// use axum::routing::get;
     /// use axum::{Router, Json};
