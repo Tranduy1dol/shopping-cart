@@ -24,3 +24,5 @@ pub async fn create_connection_pool(
     let opt = ConnectOptions::new(url);
     Database::connect(opt).await
 }
+
+pub mod review_repo;

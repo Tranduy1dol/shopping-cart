@@ -32,14 +32,15 @@ impl UserService {
     /// ```rust
     /// use std::sync::Arc;
     /// use tokio::sync::mpsc;
-    /// # use crates_core::service::UserService;
-    /// # use crates_core::repository::InMemoryUserRepo;
-    /// # use crates_core::events::AppEvent;
+    /// # use app_core::service::user_service::UserService;
+    /// # use app_core::ports::user_repo::UserRepository;
+    /// # use app_core::events::AppEvent;
     ///
-    /// let repo = Arc::new(InMemoryUserRepo::default());
+    /// # fn example(repo: Arc<dyn UserRepository>) {
     /// let jwt_secret = "your-jwt-secret".to_string();
     /// let (tx, _rx) = mpsc::channel::<AppEvent>(8);
     /// let svc = UserService::new(repo, jwt_secret, tx);
+    /// # }
     /// ```
     pub fn new(
         user_repo: Arc<dyn UserRepository>,

@@ -12,6 +12,7 @@ impl AuthService {
     /// # Examples
     ///
     /// ```
+    /// # use app_core::service::auth_service::AuthService;
     /// let svc = AuthService::new("my_jwt_secret".to_string());
     /// // use `svc` to verify tokens: `svc.verify_token(token_str)`
     /// ```
@@ -24,6 +25,7 @@ impl AuthService {
     /// # Examples
     ///
     /// ```
+    /// # use app_core::service::auth_service::AuthService;
     /// let svc = AuthService::new("my-secret".to_string());
     /// // An invalid or malformed token will yield an error.
     /// assert!(svc.verify_token("invalid.token").is_err());

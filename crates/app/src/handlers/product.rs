@@ -34,6 +34,10 @@ pub fn routes(state: AppState) -> Router {
         .route("/", post(create_product))
         .route("/{id}", delete(delete_product))
         .route("/{id}", get(get_product_by_id))
+        .route(
+            "/{id}/reviews",
+            post(super::review::create_review).get(super::review::list_reviews),
+        )
         .route("/search", get(search_products))
         .route("/category/{id}", get(get_product_by_category_id))
         .route("/all", get(get_all_products))

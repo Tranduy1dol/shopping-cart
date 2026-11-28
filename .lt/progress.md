@@ -1,0 +1,1 @@
+- 2026-11-28T14:56 T079 J038 (Codex): feat(reviews): add authenticated creation and paginated product reviews — Add review repository, DTOs, service, routes, application wiring, and seven HTTP integration tests. Fix existing doctests and remove the test client's OpenSSL dependency. · verify pass after 1 round(s)

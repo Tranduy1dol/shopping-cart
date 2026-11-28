@@ -19,7 +19,7 @@ impl AppEvent {
     /// # Examples
     ///
     /// ```
-    /// use crate::events::AppEvent;
+    /// use app_core::events::AppEvent;
     /// use rust_decimal::Decimal;
     ///
     /// let e = AppEvent::UserRegistered { user_id: 1, email: "a@b.com".into() };

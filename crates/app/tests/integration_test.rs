@@ -4,7 +4,7 @@ use infra::{
     cache::RedisCartRepository,
     database::{
         checkout_repo::SeaOrmCheckoutRepo, product_repo::SeaOrmProductRepo,
-        user_repo::SeaOrmUserRepo,
+        review_repo::SeaOrmReviewRepo, user_repo::SeaOrmUserRepo,
     },
 };
 use migration::{Migrator, MigratorTrait};
@@ -18,7 +18,7 @@ use app_core::{
     dto::cart_dto::{AddCartItemDto, CartDto},
     service::{
         auth_service::AuthService, cart_service::CartService, checkout_service::CheckoutService,
-        product_service::ProductService, user_service::UserService,
+        product_service::ProductService, review_service::ReviewService, user_service::UserService,
     },
 };
 use app_lib::state::AppState;
@@ -85,6 +85,10 @@ async fn spawn_app() -> TestApp {
     let auth_service = Arc::new(AuthService::new(jwt_secret.clone()));
 
     let product_repo = Arc::new(SeaOrmProductRepo::new(db_pool.clone()));
+    let review_service = Arc::new(ReviewService::new(
+        Arc::new(SeaOrmReviewRepo::new(db_pool.clone())),
+        product_repo.clone(),
+    ));
     let product_service = Arc::new(ProductService::new(product_repo));
 
     let cart_repo = Arc::new(RedisCartRepository::new(redis_pool));
@@ -97,6 +101,7 @@ async fn spawn_app() -> TestApp {
         auth_service,
         user_service,
         product_service,
+        review_service,
         cart_service,
         checkout_service,
     };

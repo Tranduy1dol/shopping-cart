@@ -6,6 +6,8 @@ use validator::ValidationError;
 /// # Examples
 ///
 /// ```
+/// use app_core::validator::validate_password_strength;
+///
 /// assert!(validate_password_strength("Abc1").is_ok());
 /// assert!(validate_password_strength("abc1").is_err()); // missing uppercase
 /// assert!(validate_password_strength("Abcd").is_err()); // missing digit
@@ -29,6 +31,7 @@ pub fn validate_password_strength(password: &str) -> Result<(), validator::Valid
 /// # Examples
 ///
 /// ```
+/// use app_core::validator::validate_price_positive;
 /// use rust_decimal::Decimal;
 ///
 /// let positive = Decimal::new(100, 2); // 1.00
